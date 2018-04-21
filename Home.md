@@ -1,33 +1,36 @@
-Tabla de contenidos
-Acerca de
-Proyecto
-Guías
-Acerca de
-fbcmd4j es un cliente de Facebook en línea de comando desarrollado por Dany chew.
+### Tabla de contenidos
+
+* Acerca de
+* Proyecto
+* Guías
+* Acerca de
+
+## fbcmd4j es un cliente de Facebook en línea de comando desarrollado por Dany chew.
 
 Utiliza la librería Facebook4J para realizar la conexión con el API de Facebook y Apache Log4j 2 para crear logs sobre los eventos de la aplicación.
 
 Proyecto
-Diagrama de flujo
-Diagrama
 
-Clases
-org.fbcmd4j.Main
+
+_Clases_
+**org.fbcmd4j.Main**
 Clase principal la cual muestra el menú para la interacción con el usuario.
 
-Variables
+_Variables_
 
 Logger logger Instancia de la clase de Log4j2.
+
 String CONFIG_DIR Nombre de la carpeta de configuración.
+
 String CONFIG_FILE Nombre del archivo de configuración.
-Métodos
+_Métodos_
 
 void main(String[] args) Método principal que se encarga de la interacción con el usuario.
 void askToSaveFile(String fileName, ResponseList<Post> posts, Scanner scan) Método que pregunta al usuario si desea guardar los posts obtenidos así como la cantidad a guardar.
 org.fbcmd4j.utils.Utils
 Clase encargada de llevar a cabo la conexión con el API de Facebook.
 
-Variables
+_Variables_
 
 Logger logger Instancia de la clase de Log4j2.
 Métodos
@@ -41,10 +44,10 @@ void postStatus(String msg, Facebook fb) Publica un estado por parte del usuario
 void postLink(String link, Facebook fb) Publica un link por parte del usuario en Facebook.
 String savePostsToFile(String fileName, List<Post> posts) Guarda la información de los Posts dentro de un archivo de texto.
 Guías
-Clonar el repositorio
+**Clonar el repositorio**
 
 git clone https://github.com/DavidServn/fbcmd4j.git
-Importar a Eclipse
+**Importar a Eclipse**
 
 Dar clic en File -> Import -> Existing Projects into Workspace.
 Seleccionar la carpeta raíz donde se clonó el proyecto.
@@ -64,4 +67,4 @@ Ejecutar .jar
 Abrir la carpeta bin.
 Abrir la terminal (utilizar privilegios de administrador en Windows).
 Navegar a la carpeta fbcmd4j/bin donde se encuentra el archivo fbcmd4j.jar.
-Ejecutar el comando java -jar fbcmd4j.jar.
+**Ejecutar** el comando java -jar fbcmd4j.jar.
