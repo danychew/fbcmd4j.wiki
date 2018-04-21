@@ -1,7 +1,46 @@
-#fbcmd4j
-Cliente de Facebook en línea de comando para la evidencia del curso "Computación en Java CS13303"
+Tabla de contenidos
+Acerca de
+Proyecto
+Guías
+Acerca de
+fbcmd4j es un cliente de Facebook en línea de comando desarrollado por David Elí Servín Peña.
 
-Instalación
+Utiliza la librería Facebook4J para realizar la conexión con el API de Facebook y Apache Log4j 2 para crear logs sobre los eventos de la aplicación.
+
+Proyecto
+Diagrama de flujo
+Diagrama
+
+Clases
+org.fbcmd4j.Main
+Clase principal la cual muestra el menú para la interacción con el usuario.
+
+Variables
+
+Logger logger Instancia de la clase de Log4j2.
+String CONFIG_DIR Nombre de la carpeta de configuración.
+String CONFIG_FILE Nombre del archivo de configuración.
+Métodos
+
+void main(String[] args) Método principal que se encarga de la interacción con el usuario.
+void askToSaveFile(String fileName, ResponseList<Post> posts, Scanner scan) Método que pregunta al usuario si desea guardar los posts obtenidos así como la cantidad a guardar.
+org.fbcmd4j.utils.Utils
+Clase encargada de llevar a cabo la conexión con el API de Facebook.
+
+Variables
+
+Logger logger Instancia de la clase de Log4j2.
+Métodos
+
+Properties loadConfigFile(String folderName, String fileName Método que carga o inicializa las propiedades del archivo fbcmd4j.properties.
+void configTokens(String folderName, String fileName, Properties props, Scanner scanner) Método encargado de obtener el 'acces_token' para permitir la conexión con Facebook.
+void saveProperties(String folderName, String fileName, Properties props) Genera el archivo de configuración.
+Facebook configFacebook(Properties props) Método que se encarga de inicializar la conexión con Facebook utilizando las propiedades dentro del archivo de configuración.
+void printPost(Post p) Imprime la información de un Post.
+void postStatus(String msg, Facebook fb) Publica un estado por parte del usuario en Facebook.
+void postLink(String link, Facebook fb) Publica un link por parte del usuario en Facebook.
+String savePostsToFile(String fileName, List<Post> posts) Guarda la información de los Posts dentro de un archivo de texto.
+Guías
 Clonar el repositorio
 
 git clone https://github.com/DavidServn/fbcmd4j.git
@@ -9,6 +48,13 @@ Importar a Eclipse
 
 Dar clic en File -> Import -> Existing Projects into Workspace.
 Seleccionar la carpeta raíz donde se clonó el proyecto.
+Configuración de las propiedades
+Dentro del archivo fbcmd4j.properties se puede modificar la configuración de la conexión al API de Facebook
+
+oauth.appId Id de la aplicación, generado por Facebook.
+oauth.appSecret Clave secreta de la aplicación, generado por Facebook.
+oauth.permissions Permisos que necesita la aplicación para acceder a cierta información de Facebook.
+oauth.accessToken Token de acceso del usuario.
 Exportar .jar
 
 Dar clic derecho al proyecto en Eclipse.
@@ -19,34 +65,3 @@ Abrir la carpeta bin.
 Abrir la terminal (utilizar privilegios de administrador en Windows).
 Navegar a la carpeta fbcmd4j/bin donde se encuentra el archivo fbcmd4j.jar.
 Ejecutar el comando java -jar fbcmd4j.jar.
-Uso
-Configurar la cuenta de Facebook
-
-Seleccionar la opción 0 Configurar Cliente.
-Ir a la página web que se muestra.
-Escribir el código que generó la aplicación.
-Aceptar y dar permisos a la aplicación.
-Obtener el NewsFeed
-
-Seleccionar la opción 1 NewsFeed.
-Escribir 'Si' en caso de querer guardar los posts en un archivo.
-Escribir el número de posts a guardar.
-Obtener el Wall
-
-Seleccionar la opción 2 Wall.
-Escribir 'Si' en caso de querer guardar los posts en un archivo.
-Escribir el número de posts a guardar.
-Publicar un Estado
-
-Seleccionar la opción 3 Publicar Estado.
-Escribir el estado deseado.
-Publicar un Link
-
-Seleccionar la opción 4 Publicar Link.
-Escribir el link deseado.
-Créditos
-Desarrollado por:
-
-Dany chew
-Licencia
-El código está disponible bajo la licencia GNU GPL-3.0. Consulte el archivo LICENSE en la raíz del proyecto para más información.
