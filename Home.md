@@ -33,7 +33,7 @@ Clase encargada de llevar a cabo la conexión con el API de Facebook.
 _Variables_
 
 Logger logger Instancia de la clase de Log4j2.
-Métodos
+_Métodos_
 
 Properties loadConfigFile(String folderName, String fileName Método que carga o inicializa las propiedades del archivo fbcmd4j.properties.
 void configTokens(String folderName, String fileName, Properties props, Scanner scanner) Método encargado de obtener el 'acces_token' para permitir la conexión con Facebook.
